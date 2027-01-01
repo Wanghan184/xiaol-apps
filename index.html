@@ -44,9 +44,9 @@
   .stage{
     height:230px; position:relative; display:flex; align-items:center; justify-content:center;
   }
-  .stage.publish{ background:linear-gradient(160deg,#F2F4F5,#ECEEEF); }
-  .stage.motion{ background:linear-gradient(160deg,#F1F2F6,#EEEFF3); }
-  .stage.grill{ background:linear-gradient(160deg,#FBF3E4,#F7EBD3); }
+  .stage.publish{ background:linear-gradient(140deg,#EAF2FE,#ECEEEF,#E3EEFC); }
+  .stage.motion{ background:linear-gradient(140deg,#E9F6FB,#EEEFF3,#E4E9F7); }
+  .stage.grill{ background:linear-gradient(140deg,#FDF0DA,#F7EBD3,#FBE3C2); }
   .glass{
     position:absolute; width:150px; height:150px; border-radius:32px;
     background:rgba(255,255,255,.45); border:1px solid rgba(255,255,255,.7);
@@ -58,9 +58,9 @@
     display:flex; align-items:center; justify-content:center;
     box-shadow:0 12px 28px rgba(20,24,30,.16);
   }
-  .icon.publish{ background:#FFFFFF; }
+  .icon.publish{ background:transparent; box-shadow:none; }
   .icon.motion{ background:#101623; }
-  .icon.grill{ background:#FFF6E3; }
+  .icon.grill{ background:transparent; box-shadow:none; }
   .card-body{ display:flex; align-items:center; justify-content:space-between; padding:22px 24px; }
   .card-body .name{ font-size:22px; font-weight:700; }
   .card-body .sub{ font-size:13px; color:var(--sub); margin-top:5px; }
@@ -112,6 +112,27 @@
     border:none; border-radius:16px; text-decoration:none; cursor:pointer; font-family:inherit;
   }
   .download.disabled{ background:#E8E8E5; color:#A6ABB3; cursor:default; }
+
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(26px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes floaty{ 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-9px) rotate(-1.5deg);} }
+  @keyframes spinSlow{ from{transform:rotate(-8deg) translate(-14px,6px);} to{transform:rotate(352deg) translate(-14px,6px);} }
+  @keyframes spinSlowR{ from{transform:rotate(7deg) translate(16px,-8px);} to{transform:rotate(-353deg) translate(16px,-8px);} }
+  @keyframes gradShift{ 0%,100%{background-position:0% 50%;} 50%{background-position:100% 50%;} }
+  @keyframes popIn{ from{opacity:0; transform:scale(.96) translateY(14px);} to{opacity:1; transform:scale(1) translateY(0);} }
+  @keyframes arrowNudge{ 0%,100%{transform:translateX(0);} 50%{transform:translateX(3px);} }
+  .title-row, header{ animation:fadeUp .6s ease both; }
+  .card{ animation:fadeUp .65s cubic-bezier(.22,1,.36,1) both; }
+  .card:nth-child(1){ animation-delay:.08s; } .card:nth-child(2){ animation-delay:.2s; } .card:nth-child(3){ animation-delay:.32s; }
+  .card .icon{ animation:floaty 4.5s ease-in-out infinite; }
+  .card:nth-child(2) .icon{ animation-delay:.7s; } .card:nth-child(3) .icon{ animation-delay:1.4s; }
+  .glass.g1{ animation:spinSlow 46s linear infinite; }
+  .glass.g2{ animation:spinSlowR 58s linear infinite; }
+  .stage{ background-size:180% 180% !important; animation:gradShift 9s ease infinite; }
+  .card:active{ transform:scale(.985); }
+  .card:hover .arrow{ animation:arrowNudge .8s ease infinite; }
+  .detail.open{ animation:popIn .45s cubic-bezier(.22,1,.36,1) both; }
+  .detail .icon{ animation:floaty 4.5s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; } }
 </style>
 </head>
 <body>
@@ -145,9 +166,9 @@
 
 <script>
 const ICONS = {
-  publish: '<svg width="52" height="52" viewBox="0 0 24 24" fill="#2E7CF6"><path d="M21.9 2.1 2.7 10.3c-.9.4-.9 1.7.1 2l4.9 1.5 1.9 5.9c.3.9 1.5 1.1 2.1.4l2.6-3 4.9 3.6c.8.6 2 .2 2.2-.8l2.3-15.6c.2-1.1-.9-2-1.8-2.2zM8.6 13.1l9.7-6.2-8.2 7.4-.5 3.4-1-4.6z"/></svg>',
-  motion: '<svg width="56" height="56" viewBox="0 0 24 24" fill="none"><path d="M4 17c4.5-9.5 10-13 16-13-1 6.5-4.5 12-13 16" stroke="#35C4E8" stroke-width="2.4" stroke-linecap="round"/><circle cx="18.5" cy="5.5" r="2" fill="#35C4E8"/></svg>',
-  grill: '<svg width="54" height="54" viewBox="0 0 24 24" fill="none"><path d="M12 3c1.2 2.6-1.8 3.6-1.8 5.6a3.4 3.4 0 0 0 6.8 0c0-1.2-.6-2.2-1.3-3 .2 1-.3 1.7-1 2.1C14.9 6.4 13.8 4.6 12 3z" fill="#F08A24"/><path d="M4 13h16M5.5 16.5h13" stroke="#B96A1B" stroke-width="2" stroke-linecap="round"/><path d="M7 16.5 5.5 21M17 16.5l1.5 4.5" stroke="#B96A1B" stroke-width="2" stroke-linecap="round"/></svg>'
+  publish: '<svg width="58" height="58" viewBox="0 0 64 64"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FA3FF"/><stop offset="1" stop-color="#1F6FEB"/></linearGradient></defs><rect x="6" y="6" width="52" height="52" rx="15" fill="url(#pg)"/><path d="M32 42V24M23 32l9-9 9 9" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 47h24" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/></svg>',
+  motion: '<svg width="58" height="58" viewBox="0 0 64 64"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ED6F2"/><stop offset="1" stop-color="#2E7CF6"/></linearGradient></defs><path d="M14 46c9-20 20-28 36-30-2 15-10 27-30 34" fill="none" stroke="url(#mg)" stroke-width="5" stroke-linecap="round"/><path d="M27 25l14 7-14 7z" fill="#fff"/><rect x="43" y="9" width="9" height="9" rx="2" transform="rotate(45 47.5 13.5)" fill="#3ED6F2"/></svg>',
+  grill: '<svg width="58" height="58" viewBox="0 0 64 64"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#FBBF24"/></linearGradient></defs><path d="M32 6c2.4 5.4-4 7.6-4 11.8a6.8 6.8 0 0 0 13.6 0c0-2.6-1.2-4.7-2.7-6.4.4 2.1-.6 3.6-2 4.4C36.4 12.6 34.3 8.9 32 6z" fill="url(#fg)"/><path d="M12 33h40M16 40h32" stroke="#B96A1B" stroke-width="4.4" stroke-linecap="round"/><path d="M20 40l-4 13M44 40l4 13M32 40v9" stroke="#B96A1B" stroke-width="4.4" stroke-linecap="round"/></svg>'
 };
 
 const APPS = [
