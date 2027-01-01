@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "updatedAt": "2027-01-01T21:50:00+08:00",
+  "channels": {
+    "dev": {
+      "versionCode": 66602182,
+      "versionName": "R53",
+      "changelog": "",
+      "downloadUrl": "https://wanghan184.github.io/xiaol-apps/",
+      "forceUpdate": false,
+      "minSupportedVersionCode": 0
+    },
+    "release": {
+      "versionCode": 66602182,
+      "versionName": "R53",
+      "changelog": "",
+      "downloadUrl": "https://wanghan184.github.io/xiaol-apps/",
+      "forceUpdate": false,
+      "minSupportedVersionCode": 0
+    }
+  }
+}
